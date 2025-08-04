@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM版Todo应用</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📝 Todo应用</h1>
+            <p>阶段2：DOM操作版</p>
+        </header>
+
+        <main>
+            <!-- 添加任务表单 -->
+            <div class="add-todo-section">
+                <form id="addTodoForm" class="add-todo-form">
+                    <div class="input-group">
+                        <input 
+                            type="text" 
+                            id="todoInput" 
+                            placeholder="输入新任务..." 
+                            required
+                        >
+                        <select id="prioritySelect">
+                            <option value="low">🟢 低优先级</option>
+                            <option value="medium" selected>🟡 中优先级</option>
+                            <option value="high">🔴 高优先级</option>
+                        </select>
+                        <button type="submit">添加任务</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- 过滤、搜索和排序 -->
+            <div class="controls-section">
+                <div class="filters">
+                    <button class="filter-btn active" data-filter="all">全部</button>
+                    <button class="filter-btn" data-filter="pending">待完成</button>
+                    <button class="filter-btn" data-filter="done">已完成</button>
+                </div>
+                <div class="search">
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        placeholder="搜索任务..."
+                    >
+                </div>
+                <div class="sort">
+                    <select id="sortSelect">
+                        <option value="createdAt-desc">最新创建</option>
+                        <option value="createdAt-asc">最早创建</option>
+                        <option value="priority-desc">优先级高→低</option>
+                        <option value="priority-asc">优先级低→高</option>
+                        <option value="text-asc">按名称A-Z</option>
+                        <option value="text-desc">按名称Z-A</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- 批量操作 -->
+            <div class="bulk-actions">
+                <button id="selectAllBtn" class="bulk-btn">全选</button>
+                <button id="completeSelectedBtn" class="bulk-btn" disabled>批量完成</button>
+                <button id="deleteSelectedBtn" class="bulk-btn" disabled>批量删除</button>
+            </div>
+
+            <!-- 任务列表 -->
+            <div class="todo-list-section">
+                <div class="todo-stats">
+                    <span id="statsText">总任务数: 0</span>
+                </div>
+                <ul id="todoList" class="todo-list">
+                    <!-- 任务项将通过JavaScript动态生成 -->
+                </ul>
+            </div>
+        </main>
+
+        <footer>
+            <p>💡 提示：点击任务可以切换完成状态，点击删除按钮可以删除任务</p>
+            <p>⌨️ 快捷键：Ctrl+Enter添加任务 | Ctrl+A全选 | Delete删除选中 | Esc取消选择</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html> 

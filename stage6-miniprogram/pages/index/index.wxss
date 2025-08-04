@@ -1,0 +1,240 @@
+/* pages/index/index.wxss */
+
+/* 用户信息 */
+.user-info {
+  display: flex;
+  align-items: center;
+  padding: 30rpx;
+}
+
+.user-avatar {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  overflow: hidden;
+  margin-right: 20rpx;
+}
+
+.user-avatar image {
+  width: 100%;
+  height: 100%;
+}
+
+.user-details {
+  flex: 1;
+}
+
+.user-name {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.user-desc {
+  font-size: 24rpx;
+  color: #999;
+}
+
+/* 统计信息 */
+.stats {
+  display: flex;
+  justify-content: space-around;
+  padding: 30rpx;
+}
+
+.stats-item {
+  text-align: center;
+}
+
+.stats-number {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #1aad19;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.stats-label {
+  font-size: 24rpx;
+  color: #666;
+}
+
+/* 搜索栏 */
+.search-bar {
+  padding: 20rpx;
+}
+
+.search-input {
+  width: 100%;
+  padding: 20rpx;
+  border: 2rpx solid #e0e0e0;
+  border-radius: 8rpx;
+  font-size: 28rpx;
+  background: #fff;
+  box-sizing: border-box;
+}
+
+.search-input:focus {
+  border-color: #1aad19;
+}
+
+/* 过滤器 */
+.filters {
+  padding: 20rpx;
+}
+
+.filter-group {
+  margin-bottom: 20rpx;
+}
+
+.filter-group:last-child {
+  margin-bottom: 0;
+}
+
+.filter-label {
+  font-size: 28rpx;
+  color: #666;
+  margin-bottom: 16rpx;
+  display: block;
+}
+
+.filter-buttons {
+  display: flex;
+  gap: 16rpx;
+}
+
+.filter-btn {
+  flex: 1;
+  padding: 16rpx 24rpx;
+  border: 2rpx solid #e0e0e0;
+  border-radius: 8rpx;
+  background: #fff;
+  color: #666;
+  font-size: 24rpx;
+  text-align: center;
+}
+
+.filter-btn.active {
+  background: #1aad19;
+  color: #fff;
+  border-color: #1aad19;
+}
+
+/* 任务列表 */
+.todo-list {
+  padding: 20rpx;
+}
+
+.list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.list-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.list-item {
+  padding: 24rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: background-color 0.3s ease;
+}
+
+.list-item:last-child {
+  border-bottom: none;
+}
+
+.list-item.completed {
+  background-color: #f8f8f8;
+}
+
+.list-item-content {
+  flex: 1;
+  margin-right: 20rpx;
+}
+
+.todo-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12rpx;
+}
+
+.todo-text {
+  font-size: 30rpx;
+  color: #333;
+  flex: 1;
+  margin-right: 16rpx;
+  word-break: break-all;
+}
+
+.todo-text.completed {
+  text-decoration: line-through;
+  color: #999;
+}
+
+.todo-priority {
+  flex-shrink: 0;
+}
+
+.todo-meta {
+  display: flex;
+  gap: 20rpx;
+}
+
+.todo-date,
+.todo-time {
+  font-size: 22rpx;
+  color: #999;
+}
+
+.todo-actions {
+  display: flex;
+  gap: 12rpx;
+  flex-shrink: 0;
+}
+
+/* 响应式设计 */
+@media (max-width: 750rpx) {
+  .stats {
+    flex-wrap: wrap;
+    gap: 20rpx;
+  }
+  
+  .stats-item {
+    flex: 1;
+    min-width: 120rpx;
+  }
+  
+  .filter-buttons {
+    flex-wrap: wrap;
+  }
+  
+  .filter-btn {
+    min-width: 120rpx;
+  }
+  
+  .todo-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .todo-text {
+    margin-right: 0;
+    margin-bottom: 8rpx;
+  }
+  
+  .todo-actions {
+    flex-direction: column;
+    gap: 8rpx;
+  }
+} 

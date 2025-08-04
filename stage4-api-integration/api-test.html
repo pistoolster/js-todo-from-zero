@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API测试工具</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .api-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 1px solid #e1e5e9;
+            border-radius: 8px;
+        }
+        .api-section h3 {
+            margin-top: 0;
+            color: #667eea;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+        input, textarea, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        button:hover {
+            background: #5a6fd8;
+        }
+        .response {
+            margin-top: 15px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 4px;
+            border-left: 4px solid #667eea;
+        }
+        .response pre {
+            margin: 0;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        .error {
+            border-left-color: #dc3545;
+            background: #f8d7da;
+        }
+        .success {
+            border-left-color: #28a745;
+            background: #d4edda;
+        }
+        .status {
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        .status.success { color: #28a745; }
+        .status.error { color: #dc3545; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔧 API测试工具</h1>
+        
+        <div class="api-section">
+            <h3>📋 获取所有任务</h3>
+            <button onclick="getTodos()">获取任务列表</button>
+            <div id="getTodosResponse" class="response" style="display: none;"></div>
+        </div>
+
+        <div class="api-section">
+            <h3>➕ 创建新任务</h3>
+            <div class="form-group">
+                <label>任务内容:</label>
+                <input type="text" id="todoText" placeholder="输入任务内容">
+            </div>
+            <div class="form-group">
+                <label>优先级:</label>
+                <select id="todoPriority">
+                    <option value="low">低</option>
+                    <option value="medium" selected>中</option>
+                    <option value="high">高</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>截止日期:</label>
+                <input type="datetime-local" id="todoDueDate">
+            </div>
+            <button onclick="createTodo()">创建任务</button>
+            <div id="createTodoResponse" class="response" style="display: none;"></div>
+        </div>
+
+        <div class="api-section">
+            <h3>📝 更新任务</h3>
+            <div class="form-group">
+                <label>任务ID:</label>
+                <input type="number" id="updateTodoId" placeholder="输入任务ID">
+            </div>
+            <div class="form-group">
+                <label>任务内容:</label>
+                <input type="text" id="updateTodoText" placeholder="输入新的任务内容">
+            </div>
+            <div class="form-group">
+                <label>完成状态:</label>
+                <select id="updateTodoCompleted">
+                    <option value="false">未完成</option>
+                    <option value="true">已完成</option>
+                </select>
+            </div>
+            <button onclick="updateTodo()">更新任务</button>
+            <div id="updateTodoResponse" class="response" style="display: none;"></div>
+        </div>
+
+        <div class="api-section">
+            <h3>🗑️ 删除任务</h3>
+            <div class="form-group">
+                <label>任务ID:</label>
+                <input type="number" id="deleteTodoId" placeholder="输入要删除的任务ID">
+            </div>
+            <button onclick="deleteTodo()">删除任务</button>
+            <div id="deleteTodoResponse" class="response" style="display: none;"></div>
+        </div>
+
+        <div class="api-section">
+            <h3>📊 获取统计信息</h3>
+            <button onclick="getStats()">获取统计</button>
+            <div id="getStatsResponse" class="response" style="display: none;"></div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:3001/api';
+
+        function showResponse(elementId, data, isError = false) {
+            const element = document.getElementById(elementId);
+            element.style.display = 'block';
+            element.className = `response ${isError ? 'error' : 'success'}`;
+            
+            const status = document.createElement('div');
+            status.className = `status ${isError ? 'error' : 'success'}`;
+            status.textContent = isError ? '❌ 请求失败' : '✅ 请求成功';
+            
+            const pre = document.createElement('pre');
+            pre.textContent = JSON.stringify(data, null, 2);
+            
+            element.innerHTML = '';
+            element.appendChild(status);
+            element.appendChild(pre);
+        }
+
+        async function makeRequest(url, options = {}) {
+            try {
+                const response = await fetch(url, {
+                    headers: {
+                        'Content-Type': 'application/json',
+                        ...options.headers
+                    },
+                    ...options
+                });
+
+                const data = await response.json();
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${data.message || response.statusText}`);
+                }
+                
+                return data;
+            } catch (error) {
+                throw error;
+            }
+        }
+
+        async function getTodos() {
+            try {
+                const data = await makeRequest(`${API_BASE}/todos`);
+                showResponse('getTodosResponse', data);
+            } catch (error) {
+                showResponse('getTodosResponse', { error: error.message }, true);
+            }
+        }
+
+        async function createTodo() {
+            const text = document.getElementById('todoText').value;
+            const priority = document.getElementById('todoPriority').value;
+            const dueDate = document.getElementById('todoDueDate').value;
+
+            if (!text.trim()) {
+                alert('请输入任务内容');
+                return;
+            }
+
+            const todoData = {
+                text: text.trim(),
+                priority,
+                completed: false,
+                createdAt: new Date().toISOString()
+            };
+
+            if (dueDate) {
+                todoData.dueDate = new Date(dueDate).toISOString();
+            }
+
+            try {
+                const data = await makeRequest(`${API_BASE}/todos`, {
+                    method: 'POST',
+                    body: JSON.stringify(todoData)
+                });
+                showResponse('createTodoResponse', data);
+                
+                // 清空表单
+                document.getElementById('todoText').value = '';
+                document.getElementById('todoDueDate').value = '';
+            } catch (error) {
+                showResponse('createTodoResponse', { error: error.message }, true);
+            }
+        }
+
+        async function updateTodo() {
+            const id = document.getElementById('updateTodoId').value;
+            const text = document.getElementById('updateTodoText').value;
+            const completed = document.getElementById('updateTodoCompleted').value === 'true';
+
+            if (!id) {
+                alert('请输入任务ID');
+                return;
+            }
+
+            const updateData = {
+                completed
+            };
+
+            if (text.trim()) {
+                updateData.text = text.trim();
+            }
+
+            try {
+                const data = await makeRequest(`${API_BASE}/todos/${id}`, {
+                    method: 'PUT',
+                    body: JSON.stringify(updateData)
+                });
+                showResponse('updateTodoResponse', data);
+                
+                // 清空表单
+                document.getElementById('updateTodoId').value = '';
+                document.getElementById('updateTodoText').value = '';
+            } catch (error) {
+                showResponse('updateTodoResponse', { error: error.message }, true);
+            }
+        }
+
+        async function deleteTodo() {
+            const id = document.getElementById('deleteTodoId').value;
+
+            if (!id) {
+                alert('请输入任务ID');
+                return;
+            }
+
+            if (!confirm(`确定要删除任务 ${id} 吗？`)) {
+                return;
+            }
+
+            try {
+                const data = await makeRequest(`${API_BASE}/todos/${id}`, {
+                    method: 'DELETE'
+                });
+                showResponse('deleteTodoResponse', data);
+                
+                // 清空表单
+                document.getElementById('deleteTodoId').value = '';
+            } catch (error) {
+                showResponse('deleteTodoResponse', { error: error.message }, true);
+            }
+        }
+
+        async function getStats() {
+            try {
+                const data = await makeRequest(`${API_BASE}/todos/stats`);
+                showResponse('getStatsResponse', data);
+            } catch (error) {
+                showResponse('getStatsResponse', { error: error.message }, true);
+            }
+        }
+
+        // 页面加载时检查API服务器状态
+        window.addEventListener('load', async () => {
+            try {
+                await fetch(`${API_BASE}/todos`);
+                console.log('✅ API服务器连接正常');
+            } catch (error) {
+                console.error('❌ API服务器连接失败:', error);
+                alert('请确保API服务器正在运行 (npm run mock-server)');
+            }
+        });
+    </script>
+</body>
+</html> 

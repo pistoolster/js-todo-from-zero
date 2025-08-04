@@ -1,0 +1,175 @@
+<!--pages/index/index.wxml-->
+<view class="container">
+  <!-- 用户信息 -->
+  <view class="user-info card" wx:if="{{isLoggedIn}}">
+    <view class="user-avatar">
+      <image src="{{userInfo.avatarUrl}}" mode="aspectFill"></image>
+    </view>
+    <view class="user-details">
+      <text class="user-name">{{userInfo.nickName}}</text>
+      <text class="user-desc">欢迎使用Todo清单</text>
+    </view>
+  </view>
+
+  <!-- 统计信息 -->
+  <view class="stats card">
+    <view class="stats-item">
+      <text class="stats-number">{{stats.total}}</text>
+      <text class="stats-label">总任务</text>
+    </view>
+    <view class="stats-item">
+      <text class="stats-number">{{stats.active}}</text>
+      <text class="stats-label">进行中</text>
+    </view>
+    <view class="stats-item">
+      <text class="stats-number">{{stats.completed}}</text>
+      <text class="stats-label">已完成</text>
+    </view>
+    <view class="stats-item">
+      <text class="stats-number">{{stats.completionRate}}%</text>
+      <text class="stats-label">完成率</text>
+    </view>
+  </view>
+
+  <!-- 搜索栏 -->
+  <view class="search-bar card">
+    <input 
+      class="search-input" 
+      placeholder="搜索任务..." 
+      value="{{filter.search}}"
+      bindinput="onSearch"
+    />
+  </view>
+
+  <!-- 过滤器 -->
+  <view class="filters card">
+    <view class="filter-group">
+      <text class="filter-label">状态:</text>
+      <view class="filter-buttons">
+        <button 
+          class="filter-btn {{filter.status === 'all' ? 'active' : ''}}"
+          data-status="all"
+          bindtap="onStatusFilter"
+        >全部</button>
+        <button 
+          class="filter-btn {{filter.status === 'active' ? 'active' : ''}}"
+          data-status="active"
+          bindtap="onStatusFilter"
+        >进行中</button>
+        <button 
+          class="filter-btn {{filter.status === 'completed' ? 'active' : ''}}"
+          data-status="completed"
+          bindtap="onStatusFilter"
+        >已完成</button>
+      </view>
+    </view>
+    
+    <view class="filter-group">
+      <text class="filter-label">优先级:</text>
+      <view class="filter-buttons">
+        <button 
+          class="filter-btn {{filter.priority === 'all' ? 'active' : ''}}"
+          data-priority="all"
+          bindtap="onPriorityFilter"
+        >全部</button>
+        <button 
+          class="filter-btn {{filter.priority === 'high' ? 'active' : ''}}"
+          data-priority="high"
+          bindtap="onPriorityFilter"
+        >高</button>
+        <button 
+          class="filter-btn {{filter.priority === 'medium' ? 'active' : ''}}"
+          data-priority="medium"
+          bindtap="onPriorityFilter"
+        >中</button>
+        <button 
+          class="filter-btn {{filter.priority === 'low' ? 'active' : ''}}"
+          data-priority="low"
+          bindtap="onPriorityFilter"
+        >低</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 任务列表 -->
+  <view class="todo-list card">
+    <view class="list-header">
+      <text class="list-title">任务列表</text>
+      <button 
+        class="btn btn-secondary" 
+        size="mini" 
+        bindtap="clearCompleted"
+        wx:if="{{stats.completed > 0}}"
+      >清空已完成</button>
+    </view>
+
+    <!-- 加载状态 -->
+    <view class="loading" wx:if="{{loading}}">
+      <view class="loading-spinner"></view>
+      <text>加载中...</text>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty" wx:elif="{{filteredTodos.length === 0}}">
+      <view class="empty-icon">📝</view>
+      <text class="empty-text">
+        {{filter.search ? '没有找到相关任务' : '还没有任务，快来添加一个吧！'}}
+      </text>
+    </view>
+
+    <!-- 任务列表 -->
+    <view class="list" wx:else>
+      <view 
+        class="list-item {{item.completed ? 'completed' : ''}}"
+        wx:for="{{filteredTodos}}"
+        wx:key="id"
+        bindtap="onTodoDetail"
+        data-id="{{item.id}}"
+      >
+        <view class="list-item-content">
+          <view class="todo-header">
+            <text class="todo-text {{item.completed ? 'completed' : ''}}">
+              {{item.text}}
+            </text>
+            <view class="todo-priority">
+              <text class="badge badge-{{item.priority === 'high' ? 'danger' : item.priority === 'medium' ? 'warning' : 'info'}}">
+                {{item.priority === 'high' ? '高' : item.priority === 'medium' ? '中' : '低'}}
+              </text>
+            </view>
+          </view>
+          
+          <view class="todo-meta">
+            <text class="todo-date">
+              {{item.dueDate ? '截止: ' + item.dueDate : ''}}
+            </text>
+            <text class="todo-time">
+              {{item.createTime ? '创建: ' + item.createTime : ''}}
+            </text>
+          </view>
+        </view>
+
+        <view class="todo-actions">
+          <button 
+            class="btn btn-primary" 
+            size="mini"
+            catchtap="toggleTodo"
+            data-id="{{item.id}}"
+          >
+            {{item.completed ? '恢复' : '完成'}}
+          </button>
+          <button 
+            class="btn btn-danger" 
+            size="mini"
+            catchtap="deleteTodo"
+            data-id="{{item.id}}"
+          >删除</button>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 浮动添加按钮 -->
+  <view class="fab" bindtap="onAddTodo">
+    <text>+</text>
+  </view>
+</view> 

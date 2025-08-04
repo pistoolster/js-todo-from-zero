@@ -1,0 +1,56 @@
+<!--components/todo-item/todo-item.wxml-->
+<view class="todo-item {{todo.completed ? 'completed' : ''}}" bindlongpress="onLongPress">
+  <!-- 任务内容 -->
+  <view class="todo-content" bindtap="onToggle">
+    <view class="checkbox {{todo.completed ? 'checked' : ''}}">
+      <text wx:if="{{todo.completed}}" class="check-icon">✓</text>
+    </view>
+    
+    <view class="todo-info">
+      <text class="todo-text {{todo.completed ? 'completed' : ''}}">{{todo.text}}</text>
+      
+      <view class="todo-meta">
+        <view class="priority-badge priority-{{todo.priority}}">
+          {{todo.priority === 'low' ? '低' : todo.priority === 'medium' ? '中' : '高'}}
+        </view>
+        
+        <text wx:if="{{todo.dueDate}}" class="due-date">
+          {{todo.dueDate}}
+        </text>
+        
+        <text class="create-time">{{todo.createTime}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 操作菜单 -->
+  <view wx:if="{{showMenu}}" class="action-menu">
+    <view class="menu-item" bindtap="onDetail">
+      <text class="menu-icon">👁️</text>
+      <text>查看详情</text>
+    </view>
+    
+    <view class="menu-item" bindtap="onEdit">
+      <text class="menu-icon">✏️</text>
+      <text>编辑</text>
+    </view>
+    
+    <view class="menu-item" bindtap="onShare">
+      <text class="menu-icon">📤</text>
+      <text>分享</text>
+    </view>
+    
+    <view class="menu-item danger" bindtap="onDelete">
+      <text class="menu-icon">🗑️</text>
+      <text>删除</text>
+    </view>
+    
+    <view class="menu-item" bindtap="onHideMenu">
+      <text class="menu-icon">✕</text>
+      <text>取消</text>
+    </view>
+  </view>
+
+  <!-- 遮罩层 -->
+  <view wx:if="{{showMenu}}" class="mask" bindtap="onHideMenu"></view>
+</view> 

@@ -1,0 +1,26 @@
+{
+  "name": "todo-miniprogram",
+  "version": "1.0.0",
+  "description": "微信小程序Todo应用",
+  "main": "app.ts",
+  "scripts": {
+    "dev": "echo '请在微信开发者工具中打开项目'",
+    "build": "echo '请在微信开发者工具中构建项目'",
+    "deploy": "echo '请在微信开发者工具中部署项目'"
+  },
+  "keywords": [
+    "微信小程序",
+    "todo",
+    "typescript",
+    "云开发"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^18.0.0",
+    "typescript": "^4.9.0"
+  },
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+} 

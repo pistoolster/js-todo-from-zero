@@ -1,0 +1,139 @@
+<!--pages/detail/detail.wxml-->
+<view class="container">
+  <!-- 加载状态 -->
+  <view wx:if="{{loading}}" class="loading">
+    <view class="loading-spinner"></view>
+    <text>加载中...</text>
+  </view>
+
+  <!-- 任务详情 -->
+  <view wx:elif="{{todo}}" class="todo-detail">
+    <!-- 头部操作栏 -->
+    <view class="header">
+      <view class="back-btn" bindtap="onBack">
+        <text class="icon">←</text>
+        <text>返回</text>
+      </view>
+      <view class="actions">
+        <button 
+          wx:if="{{!editing}}" 
+          class="action-btn edit-btn" 
+          bindtap="toggleEdit"
+        >编辑</button>
+        <button 
+          wx:if="{{!editing}}" 
+          class="action-btn share-btn" 
+          bindtap="onShare"
+        >分享</button>
+      </view>
+    </view>
+
+    <!-- 任务内容 -->
+    <view class="todo-content">
+      <!-- 编辑模式 -->
+      <view wx:if="{{editing}}" class="edit-form">
+        <view class="form-group">
+          <label class="form-label">任务内容</label>
+          <textarea 
+            class="form-input {{errors.text ? 'error' : ''}}"
+            value="{{editForm.text}}"
+            placeholder="请输入任务内容"
+            maxlength="100"
+            bindinput="onTextInput"
+          ></textarea>
+          <text wx:if="{{errors.text}}" class="error-text">{{errors.text}}</text>
+        </view>
+
+        <view class="form-group">
+          <label class="form-label">优先级</label>
+          <picker 
+            mode="selector" 
+            range="{{['低', '中', '高']}}" 
+            value="{{editForm.priority === 'low' ? 0 : editForm.priority === 'medium' ? 1 : 2}}"
+            bindchange="onPriorityChange"
+          >
+            <view class="picker">
+              <text>{{editForm.priority === 'low' ? '低' : editForm.priority === 'medium' ? '中' : '高'}}</text>
+              <text class="icon">▼</text>
+            </view>
+          </picker>
+        </view>
+
+        <view class="form-group">
+          <label class="form-label">截止日期</label>
+          <picker 
+            mode="date" 
+            value="{{editForm.dueDate}}"
+            bindchange="onDateChange"
+          >
+            <view class="picker">
+              <text>{{editForm.dueDate || '请选择日期'}}</text>
+              <text class="icon">▼</text>
+            </view>
+          </picker>
+        </view>
+
+        <view class="form-actions">
+          <button class="btn btn-secondary" bindtap="onCancel">取消</button>
+          <button class="btn btn-primary" bindtap="onSave">保存</button>
+        </view>
+      </view>
+
+      <!-- 查看模式 -->
+      <view wx:else class="view-mode">
+        <!-- 任务状态 -->
+        <view class="status-section">
+          <view class="status-toggle" bindtap="onToggleStatus">
+            <view class="checkbox {{todo.completed ? 'checked' : ''}}">
+              <text wx:if="{{todo.completed}}" class="check-icon">✓</text>
+            </view>
+            <text class="status-text {{todo.completed ? 'completed' : ''}}">
+              {{todo.completed ? '已完成' : '未完成'}}
+            </text>
+          </view>
+        </view>
+
+        <!-- 任务文本 -->
+        <view class="text-section">
+          <text class="todo-text {{todo.completed ? 'completed' : ''}}">{{todo.text}}</text>
+        </view>
+
+        <!-- 任务信息 -->
+        <view class="info-section">
+          <view class="info-item">
+            <text class="info-label">优先级：</text>
+            <view class="priority-badge priority-{{todo.priority}}">
+              {{todo.priority === 'low' ? '低' : todo.priority === 'medium' ? '中' : '高'}}
+            </view>
+          </view>
+
+          <view wx:if="{{todo.dueDate}}" class="info-item">
+            <text class="info-label">截止日期：</text>
+            <text class="info-value">{{todo.dueDate}}</text>
+          </view>
+
+          <view class="info-item">
+            <text class="info-label">创建时间：</text>
+            <text class="info-value">{{todo.createTime}}</text>
+          </view>
+
+          <view class="info-item">
+            <text class="info-label">更新时间：</text>
+            <text class="info-value">{{todo.updateTime}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 底部操作 -->
+    <view wx:if="{{!editing}}" class="footer">
+      <button class="btn btn-danger" bindtap="onDelete">删除任务</button>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view wx:else class="empty-state">
+    <text class="empty-text">任务不存在或已被删除</text>
+    <button class="btn btn-primary" bindtap="onBack">返回</button>
+  </view>
+</view> 

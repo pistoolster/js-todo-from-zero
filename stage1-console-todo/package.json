@@ -1,0 +1,26 @@
+{
+  "name": "console-todo-app",
+  "version": "1.0.0",
+  "description": "控制台版Todo应用 - JavaScript基础学习项目",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "cli": "node cli.js",
+    "demo": "node index.js"
+  },
+  "keywords": [
+    "todo",
+    "console",
+    "javascript",
+    "nodejs",
+    "learning"
+  ],
+  "author": "Todo学习项目",
+  "license": "MIT",
+  "dependencies": {
+    "date-fns": "^2.16.1"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "todos": [
+    {
+      "id": 1,
+      "text": "学习API集成",
+      "done": false,
+      "priority": "high",
+      "category": "学习",
+      "createdAt": "2024-01-15T10:00:00.000Z",
+      "updatedAt": "2024-01-15T10:00:00.000Z",
+      "dueDate": "2024-01-20T00:00:00.000Z",
+      "tags": ["api", "typescript"],
+      "userId": 1
+    },
+    {
+      "id": 2,
+      "text": "完成Todo应用开发",
+      "done": false,
+      "priority": "high",
+      "category": "项目",
+      "createdAt": "2024-01-15T11:00:00.000Z",
+      "updatedAt": "2024-01-15T11:00:00.000Z",
+      "dueDate": "2024-01-25T00:00:00.000Z",
+      "tags": ["react", "typescript"],
+      "userId": 1
+    },
+    {
+      "id": 3,
+      "text": "学习异步编程",
+      "done": true,
+      "priority": "medium",
+      "category": "学习",
+      "createdAt": "2024-01-14T09:00:00.000Z",
+      "updatedAt": "2024-01-15T08:00:00.000Z",
+      "tags": ["javascript", "promise"],
+      "userId": 1
+    },
+    {
+      "id": 4,
+      "text": "准备午餐",
+      "done": false,
+      "priority": "low",
+      "category": "生活",
+      "createdAt": "2024-01-15T12:00:00.000Z",
+      "updatedAt": "2024-01-15T12:00:00.000Z",
+      "tags": ["生活"],
+      "userId": 1
+    }
+  ],
+  "users": [
+    {
+      "id": 1,
+      "name": "张三",
+      "email": "zhangsan@example.com",
+      "avatar": "https://via.placeholder.com/40"
+    }
+  ],
+  "categories": [
+    {
+      "id": 1,
+      "name": "学习",
+      "color": "#667eea"
+    },
+    {
+      "id": 2,
+      "name": "项目",
+      "color": "#764ba2"
+    },
+    {
+      "id": 3,
+      "name": "生活",
+      "color": "#f093fb"
+    },
+    {
+      "id": 4,
+      "name": "工作",
+      "color": "#4facfe"
+    }
+  ]
+} 

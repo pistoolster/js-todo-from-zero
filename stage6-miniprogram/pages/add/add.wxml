@@ -1,0 +1,91 @@
+<!--pages/add/add.wxml-->
+<view class="container">
+  <view class="form-container">
+    <view class="form-header">
+      <text class="form-title">添加新任务</text>
+    </view>
+
+    <view class="form-content">
+      <!-- 任务内容 -->
+      <view class="form-group">
+        <text class="form-label">任务内容 *</text>
+        <textarea 
+          class="form-textarea {{errors.text ? 'error' : ''}}"
+          placeholder="请输入任务内容..."
+          value="{{form.text}}"
+          bindinput="onTextInput"
+          maxlength="100"
+          auto-height
+        ></textarea>
+        <text class="form-error" wx:if="{{errors.text}}">{{errors.text}}</text>
+        <text class="form-hint">最多100个字符</text>
+      </view>
+
+      <!-- 优先级 -->
+      <view class="form-group">
+        <text class="form-label">优先级</text>
+        <picker 
+          mode="selector" 
+          range="{{['低', '中', '高']}}" 
+          value="{{form.priority === 'low' ? 0 : form.priority === 'medium' ? 1 : 2}}"
+          bindchange="onPriorityChange"
+        >
+          <view class="form-picker">
+            <text class="picker-text">
+              {{form.priority === 'low' ? '低' : form.priority === 'medium' ? '中' : '高'}}
+            </text>
+            <text class="picker-arrow">></text>
+          </view>
+        </picker>
+      </view>
+
+      <!-- 截止日期 -->
+      <view class="form-group">
+        <text class="form-label">截止日期</text>
+        <picker 
+          mode="date" 
+          value="{{form.dueDate}}"
+          bindchange="onDateChange"
+        >
+          <view class="form-picker">
+            <text class="picker-text">
+              {{form.dueDate || '选择日期'}}
+            </text>
+            <text class="picker-arrow">></text>
+          </view>
+        </picker>
+      </view>
+
+      <!-- 优先级说明 -->
+      <view class="priority-info">
+        <view class="priority-item">
+          <view class="priority-color high"></view>
+          <text class="priority-text">高 - 重要且紧急</text>
+        </view>
+        <view class="priority-item">
+          <view class="priority-color medium"></view>
+          <text class="priority-text">中 - 重要或紧急</text>
+        </view>
+        <view class="priority-item">
+          <view class="priority-color low"></view>
+          <text class="priority-text">低 - 一般任务</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 表单操作 -->
+    <view class="form-actions">
+      <button 
+        class="btn btn-secondary" 
+        bindtap="onReset"
+        disabled="{{loading}}"
+      >重置</button>
+      <button 
+        class="btn btn-primary" 
+        bindtap="onSubmit"
+        loading="{{loading}}"
+        disabled="{{loading}}"
+      >{{loading ? '添加中...' : '添加任务'}}</button>
+    </view>
+  </view>
+</view> 
